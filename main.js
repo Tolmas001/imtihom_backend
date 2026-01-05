@@ -1,112 +1,135 @@
 import express from "express";
 import ejs from "ejs";
 import { promises as fs } from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const app= express()
+const PORT=3000
 
-const PORT = 3000;
-const app = express();
-
-// All texts are centralized here so you can change them in one place
-export const texts = {
-  siteName: "Sneat",
+const texts = {
+  siteName: "public",
   index: {
-    pageTitle: "Dashboard",
-    welcomeTitle: "Congratulations John! 🎉",
+    pageTitle: "Boshqaruv paneli",
+    welcomeTitle: "Tabriklaymiz, Tolmas!",
     welcomeBody:
-      "You have done 72% more sales today.<br />Check your new badge in your profile.",
+      "Bugun savdolar 72% ga oshdi.<br />Profilingizda yangi belgini tekshirib ko‘ring.",
   },
   login: {
-    pageTitle: "Login",
-    heading: "Welcome to Sneat! 👋",
-    subheading: "Please sign-in to your account and start the adventure",
-    submitButton: "Login",
-    signupPrompt: "New on our platform?",
-    signupLink: "Create an account",
+    pageTitle: "Kirish",
+    heading: "Sneat platformasiga xush kelibsiz!",
+    subheading: "Hisobingizga kiring va sarguzashtni boshlang",
+    submitButton: "Kirish",
+    signupPrompt: "Platformamizda yangimisiz?",
+    signupLink: "Hisob yaratish",
   },
   signup: {
-    pageTitle: "Register",
-    heading: "Adventure starts here 🚀",
-    subheading: "Make your app management easy and fun!",
-    submitButton: "Sign up",
-    loginPrompt: "Already have an account?",
-    loginLink: "Sign in instead",
+    pageTitle: "Ro‘yxatdan o‘tish",
+    heading: "Sarguzasht shu yerdan boshlanadi",
+    subheading: "Ilovangizni boshqarishni oson va qiziqarli qiling!",
+    submitButton: "Ro‘yxatdan o‘tish",
+    loginPrompt: "Allaqachon hisobingiz bormi?",
+    loginLink: "Kirish",
   },
   reset: {
-    pageTitle: "Forgot Password",
-    heading: "Forgot Password? 🔒",
+    pageTitle: "Parolni unutdingizmi",
+    heading: "Parolni unutdingizmi?",
     subheading:
-      "Enter your email and we'll send you instructions to reset your password",
-    button: "Send Reset Link",
-    backLink: "Back to login",
+      "Email manzilingizni kiriting, biz parolni tiklash bo‘yicha ko‘rsatmalar yuboramiz",
+    button: "Tiklash havolasini yuborish",
+    backLink: "Kirish sahifasiga qaytish",
   },
   error: {
-    pageTitle: "Error",
+    pageTitle: "Xatolik",
     code: "404",
-    heading: "Page Not Found️ ⚠️",
-    subheading: "we couldn't find the page you are looking for",
-    backHome: "Back to home",
+    heading: "Sahifa topilmadi",
+    subheading: "Siz qidirayotgan sahifa topilmadi",
+    backHome: "Bosh sahifaga qaytish",
   },
   profile: {
-    pageTitle: "Account settings",
-    deleteTitle: "Are you sure you want to delete your account?",
+    pageTitle: "Hisob sozlamalari",
+    deleteTitle: "Hisobingizni o‘chirishga ishonchingiz komilmi?",
     deleteBody:
-      "Once you delete your account, there is no going back. Please be certain.",
+      "Hisob o‘chirilgandan so‘ng uni qayta tiklab bo‘lmaydi. Iltimos, ishonch hosil qiling.",
   },
   tables: {
-    pageTitle: "Tables",
+    pageTitle: "Jadvallar",
+    projects: [
+      {
+        name: "Angular loyihasi",
+        client: "Jovlon Mamatov",
+        status: "Faol",
+        statusClass: "primary",
+      },
+      {
+        name: "React loyihasi",
+        client: "Jamshiddin Bobojpnov",
+        status: "Yakunlangan",
+        statusClass: "success",
+      },
+      {
+        name: "VueJs loyihasi",
+        client: "Tolmas O'rinov",
+        status: "Rejalashtirilgan",
+        statusClass: "info",
+      },
+      {
+        name: "Bootstrap loyihasi",
+        client: "Sardor Sunnatullayev",
+        status: "Kutilmoqda",
+        statusClass: "warning",
+      },
+    ],
   },
 };
 
-app.use(express.static(__dirname));
 
-async function renderTemplate(res, templateName, pageKey, statusCode = 200) {
-  try {
-    const templateUrl = new URL(`./${templateName}.html`, import.meta.url);
-    const template = await fs.readFile(templateUrl, "utf8");
-    const html = ejs.render(template, { texts, page: pageKey });
-    res.status(statusCode).send(html);
-  } catch (err) {
-    console.error(`Error rendering template ${templateName}:`, err);
-    res.status(500).send("Server error");
-  }
-}
+app.use("/css", express.static("css"));
+app.use("/js", express.static("js"));
+app.use("/libs", express.static("libs"));
+app.use("/fonts", express.static("fonts"));
+app.use("/img", express.static("img"));
 
-// Dashboard
-app.get(["/", "/index.html"], (req, res) =>
-  renderTemplate(res, "index", "index")
-);
+app.get(["/", "/index", "/index.html"], async (req, res) => {
+  const view = await fs.readFile("./index.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
+});
+app.get("/error.html", async (req, res) => {
+  const view = await fs.readFile("./error.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
+});
+app.get("/profile.html", async (req, res) => {
+  const view = await fs.readFile("./profile.html", "utf8");
+  const html = ejs.render(view, { texts,
+    name:"Tolmas",
+    phone:"UZ (+998)",
+    number:"88 888 88 88"
+   });
 
-// Auth pages
-app.get(["/login", "/login.html"], (req, res) =>
-  renderTemplate(res, "login", "login")
-);
-
-app.get(["/signup", "/signup.html"], (req, res) =>
-  renderTemplate(res, "signup", "signup")
-);
-
-app.get(["/reset", "/reset.html"], (req, res) =>
-  renderTemplate(res, "reset", "reset")
-);
-
-// Other pages
-app.get(["/profile", "/profile.html"], (req, res) =>
-  renderTemplate(res, "profile", "profile")
-);
-
-app.get(["/tables", "/tables.html"], (req, res) =>
-  renderTemplate(res, "tables", "tables")
-);
-
-// 404 handler
-app.use((req, res) => {
-  renderTemplate(res, "error", "error", 404);
+  res.send(html);
+});
+app.get("/login.html", async (req, res) => {
+  const view = await fs.readFile("./login.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
+});
+app.get("/reset.html", async (req, res) => {
+  const view = await fs.readFile("./reset.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
+});
+app.get("/signup.html", async (req, res) => {
+  const view = await fs.readFile("./signup.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
+});
+app.get("/tables.html", async (req, res) => {
+  const view = await fs.readFile("./tables.html", "utf8");
+  const html = ejs.render(view, { texts });
+  res.send(html);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+app.listen(PORT,()=>{
+    console.log(`server on:${PORT}`);
+    
+})

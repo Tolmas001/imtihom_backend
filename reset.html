@@ -11,7 +11,7 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-		<title>Forgot Password</title>
+		<title><%= texts.reset.pageTitle %></title>
 
 		<meta name="description" content="" />
 
@@ -106,12 +106,12 @@
 											</svg>
 										</span>
 									</span>
-									<span class="app-brand-text demo text-heading fw-bold">Sneat</span>
+								<span class="app-brand-text demo text-heading fw-bold"><%= texts.siteName %></span>
 								</a>
 							</div>
 							<!-- /Logo -->
-							<h4 class="mb-1">Forgot Password? 🔒</h4>
-							<p class="mb-6">Enter your email and we'll send you instructions to reset your password</p>
+							<h4 class="mb-1"><%= texts.reset.heading %></h4>
+							<p class="mb-6"><%= texts.reset.subheading %></p>
 							<form id="formAuthentication" class="mb-6" action="index.html">
 								<div class="mb-6">
 									<label for="email" class="form-label">Email</label>
@@ -123,12 +123,12 @@
 										placeholder="Enter your email"
 										autofocus />
 								</div>
-								<button class="btn btn-primary d-grid w-100">Send Reset Link</button>
+								<button class="btn btn-primary d-grid w-100"><%= texts.reset.button %></button>
 							</form>
 							<div class="text-center">
 								<a href="login.html" class="d-flex justify-content-center">
 									<i class="icon-base bx bx-chevron-left me-1"></i>
-									Back to login
+									<%= texts.reset.backLink %>
 								</a>
 							</div>
 						</div>

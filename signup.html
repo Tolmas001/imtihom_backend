@@ -11,7 +11,7 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-		<title>Register</title>
+		<title><%= texts.signup.pageTitle %></title>
 
 		<meta name="description" content="" />
 
@@ -106,12 +106,12 @@
 											</svg>
 										</span>
 									</span>
-									<span class="app-brand-text demo text-heading fw-bold">Sneat</span>
+								<span class="app-brand-text demo text-heading fw-bold"><%= texts.siteName %></span>
 								</a>
 							</div>
 							<!-- /Logo -->
-							<h4 class="mb-1">Adventure starts here 🚀</h4>
-							<p class="mb-6">Make your app management easy and fun!</p>
+							<h4 class="mb-1"><%= texts.signup.heading %></h4>
+							<p class="mb-6"><%= texts.signup.subheading %></p>
 
 							<form id="formAuthentication" class="mb-6" action="index.html">
 								<div class="mb-6">
@@ -150,13 +150,13 @@
 										</label>
 									</div>
 								</div>
-								<button class="btn btn-primary d-grid w-100">Sign up</button>
+								<button class="btn btn-primary d-grid w-100"><%= texts.signup.submitButton %></button>
 							</form>
 
 							<p class="text-center">
-								<span>Already have an account?</span>
+								<span><%= texts.signup.loginPrompt %></span>
 								<a href="login.html">
-									<span>Sign in instead</span>
+									<span><%= texts.signup.loginLink %></span>
 								</a>
 							</p>
 						</div>
